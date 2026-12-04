@@ -10,7 +10,6 @@ from wemake_python_styleguide.logic.tree.attributes import is_special_attr
 from wemake_python_styleguide.types import ContextNodes
 
 _ConstructorMethods: Final = frozenset(('__init__', '__new__'))
-"""Methods that define the instance attributes a docstring can document."""
 
 
 def is_doc_string(node: ast.AST) -> bool:
