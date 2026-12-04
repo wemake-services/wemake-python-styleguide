@@ -10,7 +10,7 @@ from wemake_python_styleguide.compat.aliases import (
 from wemake_python_styleguide.compat.nodes import TryStar
 from wemake_python_styleguide.logic.arguments import call_args
 from wemake_python_styleguide.logic.naming import name_nodes
-from wemake_python_styleguide.logic.tree import strings
+from wemake_python_styleguide.logic.tree import docs
 from wemake_python_styleguide.logic.tree.collections import (
     first,
     sequence_of_node,
@@ -372,7 +372,7 @@ class DocStringPlacementVisitor(BaseNodeVisitor):
         self.generic_visit(node)
 
     def _check_doc_string_place(self, node: ast.Expr) -> None:
-        if strings.is_doc_string(node) and not strings.is_doc_string_value(
+        if docs.is_doc_string(node) and not docs.is_doc_string_value(
             node.value,
         ):
             self.add_violation(WrongDocStringPlacementViolation(node))

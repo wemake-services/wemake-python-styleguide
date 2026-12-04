@@ -11,6 +11,9 @@ license = "MIT"
 authors = [
   "Nikita Sobolev <mail@sobolevn.me>",
 ]
+maintainers = [
+  "Khabib Shakhbanov <kh73bb@yahoo.com>",
+]
 readme = "README.md"
 keywords = [
   "code quality",

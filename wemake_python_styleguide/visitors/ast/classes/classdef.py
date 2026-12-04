@@ -9,8 +9,8 @@ from wemake_python_styleguide.logic.naming import enums
 from wemake_python_styleguide.logic.tree import (
     attributes,
     classes,
+    docs,
     getters_setters,
-    strings,
 )
 from wemake_python_styleguide.violations import best_practices as bp
 from wemake_python_styleguide.violations import oop
@@ -114,7 +114,7 @@ class WrongClassBodyVisitor(base.BaseNodeVisitor):
         for sub_node in node.body:
             if isinstance(sub_node, self._allowed_body_nodes):
                 continue
-            if strings.is_doc_string(sub_node):
+            if docs.is_doc_string(sub_node):
                 continue
             self.add_violation(oop.WrongClassBodyContentViolation(sub_node))
 

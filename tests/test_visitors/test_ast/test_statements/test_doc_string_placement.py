@@ -157,6 +157,35 @@ def some():
     {0}
 """
 
+if_else_case1 = '''
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    Json: TypeAlias = (
+        str | int | float | bool | list['Json'] | dict[str, 'Json'] | None
+    )
+else:
+    Json: TypeAlias = Any
+    """
+    Recursive type alias for JSON data.
+    """
+'''
+
+if_else_case2 = '''
+from typing import TYPE_CHECKING
+
+_ITEM = 5
+"""some docs"""
+
+if TYPE_CHECKING:
+    Json: TypeAlias = Any
+    """
+    Recursive type alias for JSON data.
+    """
+else:
+    ...
+'''
+
 
 @pytest.mark.parametrize(
     'code',
@@ -172,6 +201,8 @@ def some():
         instance_attribute,
         instance_attribute_in_new,
         type_alias,
+        if_else_case1,
+        if_else_case2,
     ],
 )
 @pytest.mark.parametrize(

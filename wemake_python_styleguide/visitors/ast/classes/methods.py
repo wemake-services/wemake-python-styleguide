@@ -7,8 +7,8 @@ from wemake_python_styleguide.logic import nodes, walk
 from wemake_python_styleguide.logic.arguments import function_args, super_args
 from wemake_python_styleguide.logic.naming import access
 from wemake_python_styleguide.logic.tree import (
+    docs,
     functions,
-    strings,
 )
 from wemake_python_styleguide.violations import consistency, oop
 from wemake_python_styleguide.visitors import base, decorators
@@ -137,7 +137,7 @@ class WrongMethodVisitor(base.BaseNodeVisitor):
         if statements_number > 2 or statements_number == 0:
             return None
 
-        if statements_number == 2 and not strings.is_doc_string(node.body[0]):
+        if statements_number == 2 and not docs.is_doc_string(node.body[0]):
             return None
 
         stmt = node.body[-1]

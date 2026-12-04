@@ -16,6 +16,12 @@ Semantic versioning in our case means:
   But, in the future we might change the configuration names/logic,
   change the client facing API, change code conventions significantly, etc.
 
+## WIP
+
+### Bugfixes
+
+- Fixes `WPS484` false positive on docstrings
+  for type aliases defined in `if` / `else`, #3895 
 
 ## 1.9.0
 

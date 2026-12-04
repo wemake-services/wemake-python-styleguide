@@ -3,7 +3,7 @@ from typing import ClassVar, final
 
 from wemake_python_styleguide import constants
 from wemake_python_styleguide.logic.filenames import get_stem
-from wemake_python_styleguide.logic.tree.strings import is_doc_string
+from wemake_python_styleguide.logic.tree.docs import is_doc_string
 from wemake_python_styleguide.options.validation import ValidatedOptions
 from wemake_python_styleguide.types import AnyImport
 from wemake_python_styleguide.violations import complexity

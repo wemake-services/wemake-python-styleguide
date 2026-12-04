@@ -7,7 +7,7 @@ from wemake_python_styleguide.compat import nodes
 from wemake_python_styleguide.compat.aliases import FunctionNodes
 from wemake_python_styleguide.logic import source, walk
 from wemake_python_styleguide.logic.complexity import overuses
-from wemake_python_styleguide.logic.tree import annotations, strings
+from wemake_python_styleguide.logic.tree import annotations, docs
 from wemake_python_styleguide.options.validation import ValidatedOptions
 from wemake_python_styleguide.types import AnyNodes
 from wemake_python_styleguide.violations import complexity
@@ -115,7 +115,7 @@ class StringOveruseVisitor(base.BaseNodeVisitor):
             return
 
         # Docstrings are documentation, not real string usages:
-        if strings.is_doc_string_value(node):
+        if docs.is_doc_string_value(node):
             return
 
         # Part of the f-string or t-string:
