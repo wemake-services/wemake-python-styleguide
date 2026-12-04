@@ -157,6 +157,64 @@ def some():
     {0}
 """
 
+if_else_case1 = '''
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    Json: TypeAlias = (
+        str | int | float | bool | list['Json'] | dict[str, 'Json'] | None
+    )
+else:
+    Json: TypeAlias = Any
+    """
+    Recursive type alias for JSON data.
+    """
+'''
+
+if_else_case2 = '''
+from typing import TYPE_CHECKING
+
+ITEM = 5
+"""some docs"""
+
+if TYPE_CHECKING:
+    Json: TypeAlias = Any
+    """
+    Recursive type alias for JSON data.
+    """
+else:
+    ...
+'''
+
+if_elif_case = '''
+from typing import TYPE_CHECKING
+
+if not TYPE_CHECKING:
+    Json: Any
+elif TYPE_CHECKING:
+    Json: TypeAlias = Any
+    """
+    Recursive type alias for JSON data.
+    """
+'''
+
+if_elif_else_case = '''
+def solve():
+    ...
+
+item = 5
+
+if item < 100:
+    item = -1
+    """some docs"""
+elif item == 101:
+    item = 1
+    """some docs"""
+else:
+    item = 0
+    """some docs"""
+'''
+
 
 @pytest.mark.parametrize(
     'code',
@@ -172,6 +230,10 @@ def some():
         instance_attribute,
         instance_attribute_in_new,
         type_alias,
+        if_else_case1,
+        if_else_case2,
+        if_elif_case,
+        if_elif_else_case,
     ],
 )
 @pytest.mark.parametrize(
