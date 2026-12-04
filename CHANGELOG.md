@@ -21,7 +21,7 @@ Semantic versioning in our case means:
 ### Bugfixes
 
 - Fixes `WPS484` false positive on docstrings
-  for type aliases defined in `if` / `else`, #3895 
+  for type aliases defined in `if` / `else`, #3895
 
 ## 1.9.0
 
