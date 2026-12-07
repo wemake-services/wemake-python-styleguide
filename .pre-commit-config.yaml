@@ -25,7 +25,7 @@ repos:
       - id: shellcheck
         args: ["--severity=style"]
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: "57a6a0179af6096bc1f791cf92d4b0c3aaa84c41"  # frozen: v2.31.3
+    rev: "6047d757bd7d8cf96bb6abdad75b15edd93f489b"  # frozen: v2.31.4
     hooks:
       - id: pyproject-fmt
   - repo: https://github.com/astral-sh/ruff-pre-commit
@@ -43,7 +43,7 @@ repos:
       - id: mbake-validate
 
   - repo: https://github.com/crate-ci/typos
-    rev: 6b8d5532f97e7efe2bf6907daac17b3c9f8926ba  # frozen: v1.52.2
+    rev: 8b391c196c2711a727fc315f8746b2257df46920  # frozen: v1.53.0
     hooks:
       - id: typos
 
