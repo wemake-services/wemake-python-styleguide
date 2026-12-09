@@ -1363,3 +1363,42 @@ class ExtraMatchSubjectSyntaxViolation(ASTViolation):
 
     error_template = 'Found `match` subject with extra syntax: {0}'
     code = 536
+
+
+@final
+class UnnecessaryDocstringViolation(ASTViolation):
+    """
+    Forbid using docstrings or Sphinx-style comments for private constants.
+
+    Forbid using docstrings or Sphinx-style comments (#:) for private constants,
+    and allow regular comments (#) instead.
+
+    Reasoning:
+        Private constants are internal implementation details and are not meant
+        to be exposed in public API documentation.
+        Documenting private values with docstrings does not make sense.
+
+    Solution:
+        Remove docstrings or Sphinx-style comments (#:) and
+        use regular comments (#) instead.
+
+    Example::
+
+        # Correct:
+        # Special attribute that is sometimes set by `uwsgi` / `gunicorn`.
+        _INCLUDED_FILE: Final = '__included_file__'
+
+        # Wrong:
+        _INCLUDED_FILE: Final = '__included_file__'
+        '''Special attribute that is sometimes set by `uwsgi` / `gunicorn`.'''
+
+        # Wrong:
+        #: Special attribute that is sometimes set by `uwsgi` / `gunicorn`.
+        _INCLUDED_FILE: Final = '__included_file__'
+
+    .. versionadded:: 2.0.0
+
+    """
+
+    error_template = 'Found a docstring or `#:` comment for a private constant'
+    code = 537
