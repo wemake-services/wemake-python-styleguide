@@ -186,7 +186,7 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
 
         def _eval_bool_op(
             op: ast.boolop, values: list[ast.expr]
-        ) -> object | None:
+        ) -> object | bool:
             if not all(
                 isinstance(v, ast.Constant) and isinstance(v.value, bool)
                 for v in values

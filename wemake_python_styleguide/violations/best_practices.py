@@ -3196,7 +3196,7 @@ class ConstantBooleanViolation(ASTViolation):
         if True or True:
             ...
 
-    .. versionadded:: 1.9.0
+    .. versionadded:: 2.0.0
 
     """
 
