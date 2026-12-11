@@ -13,7 +13,7 @@ from wemake_python_styleguide.logic.tree.operators import (
     unwrap_unary_node,
 )
 from wemake_python_styleguide.types import AnyNodes
-from wemake_python_styleguide.violations import consistency, best_practices
+from wemake_python_styleguide.violations import best_practices, consistency
 from wemake_python_styleguide.violations.best_practices import (
     ListMultiplyViolation,
 )
@@ -184,8 +184,13 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
     ) -> None:
         """Check if boolean operation always evaluates to a constant."""
 
-        def _eval_bool_op(op: ast.boolop, values: list[ast.expr]) -> object | None:
-            if not all(isinstance(v, ast.Constant) and isinstance(v.value, bool) for v in values):
+        def _eval_bool_op(
+            op: ast.boolop, values: list[ast.expr]
+        ) -> object | None:
+            if not all(
+                isinstance(v, ast.Constant) and isinstance(v.value, bool)
+                for v in values
+            ):
                 return None
             if isinstance(op, ast.And):
                 result = values[0].value

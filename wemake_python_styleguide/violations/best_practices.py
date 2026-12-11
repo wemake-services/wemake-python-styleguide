@@ -3200,5 +3200,7 @@ class ConstantBooleanViolation(ASTViolation):
 
     """
 
-    error_template = 'Found boolean operation that always evaluates to the same value: {0}'
+    error_template = (
+        'Found boolean operation that always evaluates to the same value: {0}'
+    )
     code = 485
