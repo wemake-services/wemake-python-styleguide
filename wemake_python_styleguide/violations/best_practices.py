@@ -3167,3 +3167,38 @@ class WrongDocStringPlacementViolation(ASTViolation):
 
     error_template = 'Found a string that documents nothing'
     code = 484
+
+
+@final
+class ConstantBooleanViolation(ASTViolation):
+    """
+    Forbid boolean operations that always evaluate to the same value.
+
+    Reasoning:
+        When a boolean operation always evaluates to the same value,
+        it indicates a mistake in the code. For example, ``True and False``
+        always evaluates to ``False``, and ``True or True`` always evaluates
+        to ``True». Such patterns often indicate a logical error.
+
+    Solution:
+        Refactor the boolean expression to use the constant value directly.
+
+    Example::
+
+        # Correct:
+        if some_value:
+            ...
+
+        # Wrong:
+        if True and False:
+            ...
+
+        if True or True:
+            ...
+
+    .. versionadded:: 1.9.0
+
+    """
+
+    error_template = 'Found boolean operation that always evaluates to the same value: {0}'
+    code = 485

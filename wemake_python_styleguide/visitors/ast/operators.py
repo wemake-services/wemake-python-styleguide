@@ -13,7 +13,7 @@ from wemake_python_styleguide.logic.tree.operators import (
     unwrap_unary_node,
 )
 from wemake_python_styleguide.types import AnyNodes
-from wemake_python_styleguide.violations import consistency
+from wemake_python_styleguide.violations import consistency, best_practices
 from wemake_python_styleguide.violations.best_practices import (
     ListMultiplyViolation,
 )
@@ -96,6 +96,7 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
         """Visit boolean operators."""
         self._check_useless_bool_op_constants(node.op, node.values)
         self._check_useless_bool_op_names(node.op, node.values)
+        self._check_useless_bool_op_result(node.op, node.values, node)
         self.generic_visit(node)
 
     def visit_AugAssign(self, node: ast.AugAssign) -> None:
@@ -130,6 +131,14 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
         op: ast.boolop,
         nodes: list[ast.expr],
     ) -> None:
+        all_are_bool_constants = all(
+            isinstance(node, ast.Constant) and isinstance(node.value, bool)
+            for node in nodes
+        )
+
+        if all_are_bool_constants:
+            return
+
         for position, node in enumerate(nodes, 1):
             unwrapped = unwrap_unary_node(node)
 
@@ -166,6 +175,39 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
                     consistency.MeaninglessBooleanOperationViolation(node),
                 )
                 return
+
+    def _check_useless_bool_op_result(
+        self,
+        op: ast.boolop,
+        nodes: list[ast.expr],
+        node: ast.BoolOp,
+    ) -> None:
+        """Check if boolean operation always evaluates to a constant."""
+
+        def _eval_bool_op(op: ast.boolop, values: list[ast.expr]) -> object | None:
+            if not all(isinstance(v, ast.Constant) and isinstance(v.value, bool) for v in values):
+                return None
+            if isinstance(op, ast.And):
+                result = values[0].value
+                for v in values[1:]:
+                    result = result and v.value
+                    if not result:
+                        return False
+                return result
+            if isinstance(op, ast.Or):
+                result = values[0].value
+                for v in values[1:]:
+                    result = result or v.value
+                    if result:
+                        return True
+                return result
+            return None
+
+        result = _eval_bool_op(op, nodes)
+        if result is not None:
+            self.add_violation(
+                best_practices.ConstantBooleanViolation(node),
+            )
 
     def _check_useless_math_operator(
         self,
