@@ -18,6 +18,11 @@ Semantic versioning in our case means:
 
 ## WIP
 
+### Features
+
+- Adds `WPS485`: forbid boolean operations that always evaluate
+  to the same value, #1056
+
 ### Bugfixes
 
 - Fixes `WPS484` false positive on docstrings

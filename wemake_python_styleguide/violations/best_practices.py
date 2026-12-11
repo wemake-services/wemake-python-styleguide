@@ -3178,7 +3178,7 @@ class ConstantBooleanViolation(ASTViolation):
         When a boolean operation always evaluates to the same value,
         it indicates a mistake in the code. For example, ``True and False``
         always evaluates to ``False``, and ``True or True`` always evaluates
-        to ``True». Such patterns often indicate a logical error.
+        to ``True``. Such patterns often indicate a logical error.
 
     Solution:
         Refactor the boolean expression to use the constant value directly.

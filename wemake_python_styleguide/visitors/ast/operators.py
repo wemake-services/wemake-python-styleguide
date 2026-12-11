@@ -13,8 +13,9 @@ from wemake_python_styleguide.logic.tree.operators import (
     unwrap_unary_node,
 )
 from wemake_python_styleguide.types import AnyNodes
-from wemake_python_styleguide.violations import best_practices, consistency
+from wemake_python_styleguide.violations import consistency
 from wemake_python_styleguide.violations.best_practices import (
+    ConstantBooleanViolation,
     ListMultiplyViolation,
 )
 from wemake_python_styleguide.visitors import base, decorators
@@ -183,36 +184,21 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
         node: ast.BoolOp,
     ) -> None:
         """Check if boolean operation always evaluates to a constant."""
+        bool_values = [
+            constant.value
+            for constant in nodes
+            if isinstance(constant, ast.Constant)
+            and isinstance(constant.value, bool)
+        ]
+        if len(bool_values) != len(nodes):
+            return
 
-        def _eval_bool_op(
-            op: ast.boolop, values: list[ast.expr]
-        ) -> object | bool:
-            if not all(
-                isinstance(v, ast.Constant) and isinstance(v.value, bool)
-                for v in values
-            ):
-                return None
-            if isinstance(op, ast.And):
-                result = values[0].value
-                for v in values[1:]:
-                    result = result and v.value
-                    if not result:
-                        return False
-                return result
-            if isinstance(op, ast.Or):
-                result = values[0].value
-                for v in values[1:]:
-                    result = result or v.value
-                    if result:
-                        return True
-                return result
-            return None
-
-        result = _eval_bool_op(op, nodes)
-        if result is not None:
-            self.add_violation(
-                best_practices.ConstantBooleanViolation(node),
-            )
+        evaluation = (
+            all(bool_values) if isinstance(op, ast.And) else any(bool_values)
+        )
+        self.add_violation(
+            ConstantBooleanViolation(node, text=str(evaluation)),
+        )
 
     def _check_useless_math_operator(
         self,
