@@ -191,10 +191,8 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
                 and isinstance(constant.value, bool)
             )
         ]
-        if len(bool_values) != len(nodes):
-            return
-
-        self.add_violation(ConstantBooleanViolation(node))
+        if len(bool_values) == len(nodes):
+            self.add_violation(ConstantBooleanViolation(node))
 
     def _check_useless_math_operator(
         self,
