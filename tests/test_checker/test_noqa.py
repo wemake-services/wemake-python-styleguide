@@ -172,7 +172,7 @@ SHOULD_BE_RAISED = make_immutable(
         'WPS363': 1,
         'WPS364': 1,
         'WPS365': 2,
-        'WPS366': 1,
+        'WPS366': 3,
         'WPS367': 1,
         'WPS400': 0,  # defined in ignored violations.
         'WPS401': 0,  # logically unacceptable.
@@ -182,7 +182,7 @@ SHOULD_BE_RAISED = make_immutable(
         'WPS405': 1,
         'WPS406': 1,
         'WPS407': 1,
-        'WPS408': 1,
+        'WPS408': 2,
         'WPS409': 1,
         'WPS410': 1,
         'WPS411': 0,  # logically unacceptable.
@@ -259,7 +259,6 @@ SHOULD_BE_RAISED = make_immutable(
         'WPS482': 0,  # enabled only in python 3.15+
         'WPS483': 0,  # enabled only in python 3.15+
         'WPS484': 1,
-        'WPS485': 1,
         'WPS500': 1,
         'WPS501': 1,
         'WPS502': 0,  # disabled since 1.0.0

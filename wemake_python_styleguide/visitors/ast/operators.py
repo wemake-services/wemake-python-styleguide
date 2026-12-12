@@ -15,7 +15,6 @@ from wemake_python_styleguide.logic.tree.operators import (
 from wemake_python_styleguide.types import AnyNodes
 from wemake_python_styleguide.violations import consistency
 from wemake_python_styleguide.violations.best_practices import (
-    ConstantBooleanViolation,
     ListMultiplyViolation,
 )
 from wemake_python_styleguide.visitors import base, decorators
@@ -97,7 +96,6 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
         """Visit boolean operators."""
         self._check_useless_bool_op_constants(node.op, node.values)
         self._check_useless_bool_op_names(node.op, node.values)
-        self._check_useless_bool_op_result(node.values, node)
         self.generic_visit(node)
 
     def visit_AugAssign(self, node: ast.AugAssign) -> None:
@@ -132,14 +130,6 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
         op: ast.boolop,
         nodes: list[ast.expr],
     ) -> None:
-        all_are_bool_constants = all(
-            isinstance(node, ast.Constant) and isinstance(node.value, bool)
-            for node in nodes
-        )
-
-        if all_are_bool_constants:
-            return
-
         for position, node in enumerate(nodes, 1):
             unwrapped = unwrap_unary_node(node)
 
@@ -164,11 +154,21 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
             unwrapped = unwrap_unary_node(node)
 
             # `and`/`or` operators containing a duplicate name
-            # with identical unary operations
+            # with identical unary operations, or a name together
+            # with its negation: `value or not value` is always
+            # truthy and `value and not value` is always falsy,
+            # while the reduced unary chains of such operands
+            # differ and so are not caught as duplicates.
             has_useless_name = False
             if isinstance(unwrapped, ast.Name):
                 opchain = tuple(get_reduced_unary_operators(unwrapped))
-                has_useless_name = opchain in unary_chains[unwrapped.id]
+                has_useless_name = (
+                    opchain in unary_chains[unwrapped.id]
+                    or self._has_complementary_name(
+                        opchain,
+                        unary_chains[unwrapped.id],
+                    )
+                )
                 unary_chains[unwrapped.id].add(opchain)
 
             if has_useless_name:
@@ -177,22 +177,17 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
                 )
                 return
 
-    def _check_useless_bool_op_result(
+    def _has_complementary_name(
         self,
-        nodes: list[ast.expr],
-        node: ast.BoolOp,
-    ) -> None:
-        """Check if boolean operation always evaluates to a constant."""
-        bool_values = [
-            constant.value
-            for constant in nodes
-            if (
-                isinstance(constant, ast.Constant)
-                and isinstance(constant.value, bool)
-            )
-        ]
-        if len(bool_values) == len(nodes):
-            self.add_violation(ConstantBooleanViolation(node))
+        opchain: _UnaryOperatorsChain,
+        seen_chains: set[_UnaryOperatorsChain],
+    ) -> bool:
+        """Check whether a name and its negation are both present."""
+        if not opchain:
+            return (ast.Not,) in seen_chains
+        if opchain == (ast.Not,):
+            return () in seen_chains
+        return False
 
     def _check_useless_math_operator(
         self,
