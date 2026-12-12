@@ -43,7 +43,7 @@ Semantic versioning in our case means:
   via tuple unpacking, #3863
 - `WPS237` now forbids nested replacement fields
   in format specifiers, like `{value:{spec}}`, #3888
-- Disallows `__lazy_modules__` as module metadata, # 3891
+- Disallows `__lazy_modules__` as module metadata, #3639
 
 ### Bugfixes
 
