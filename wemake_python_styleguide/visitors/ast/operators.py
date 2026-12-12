@@ -97,7 +97,7 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
         """Visit boolean operators."""
         self._check_useless_bool_op_constants(node.op, node.values)
         self._check_useless_bool_op_names(node.op, node.values)
-        self._check_useless_bool_op_result(node.op, node.values, node)
+        self._check_useless_bool_op_result(node.values, node)
         self.generic_visit(node)
 
     def visit_AugAssign(self, node: ast.AugAssign) -> None:
@@ -179,7 +179,6 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
 
     def _check_useless_bool_op_result(
         self,
-        op: ast.boolop,
         nodes: list[ast.expr],
         node: ast.BoolOp,
     ) -> None:
@@ -187,18 +186,15 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
         bool_values = [
             constant.value
             for constant in nodes
-            if isinstance(constant, ast.Constant)
-            and isinstance(constant.value, bool)
+            if (
+                isinstance(constant, ast.Constant)
+                and isinstance(constant.value, bool)
+            )
         ]
         if len(bool_values) != len(nodes):
             return
 
-        evaluation = (
-            all(bool_values) if isinstance(op, ast.And) else any(bool_values)
-        )
-        self.add_violation(
-            ConstantBooleanViolation(node, text=str(evaluation)),
-        )
+        self.add_violation(ConstantBooleanViolation(node))
 
     def _check_useless_math_operator(
         self,

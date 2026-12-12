@@ -3196,11 +3196,11 @@ class ConstantBooleanViolation(ASTViolation):
         if True or True:
             ...
 
-    .. versionadded:: 2.0.0
+    .. versionadded:: 1.10.0
 
     """
 
     error_template = (
-        'Found boolean operation that always evaluates to the same value: {0}'
+        'Found boolean operation that always evaluates to the same value'
     )
     code = 485
