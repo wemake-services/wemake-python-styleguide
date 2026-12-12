@@ -3178,7 +3178,14 @@ class ConstantBooleanViolation(ASTViolation):
         When a boolean operation always evaluates to the same value,
         it indicates a mistake in the code. For example, ``True and False``
         always evaluates to ``False``, and ``True or True`` always evaluates
-        to ``True``. Such patterns often indicate a logical error.
+        to ``True``. Such patterns often indicate a logical error:
+        the operation only looks conditional, and one branch can never
+        run. In practice this is usually leftover debug, stub, or
+        placeholder logic, or a copy-paste error where a real operand
+        was replaced by a constant. The value of this rule is that
+        the result is statically certain -- it needs no inference
+        about variables, unlike broader constant-folding analysis.
+        Mixed constant and variable cases are covered by ``WPS366``.
 
     Solution:
         Refactor the boolean expression to use the constant value directly.
