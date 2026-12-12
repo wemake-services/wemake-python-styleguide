@@ -154,11 +154,20 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
             unwrapped = unwrap_unary_node(node)
 
             # `and`/`or` operators containing a duplicate name
-            # with identical unary operations
+            # with identical unary operations, or a name together
+            # with its negation: `value or not value` is always
+            # truthy and `value and not value` is always falsy,
+            # while the reduced unary chains of such operands
+            # differ and so are not caught as duplicates.
             has_useless_name = False
             if isinstance(unwrapped, ast.Name):
                 opchain = tuple(get_reduced_unary_operators(unwrapped))
-                has_useless_name = opchain in unary_chains[unwrapped.id]
+                has_useless_name = opchain in unary_chains[
+                    unwrapped.id
+                ] or self._has_complementary_name(
+                    opchain,
+                    unary_chains[unwrapped.id],
+                )
                 unary_chains[unwrapped.id].add(opchain)
 
             if has_useless_name:
@@ -166,6 +175,18 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
                     consistency.MeaninglessBooleanOperationViolation(node),
                 )
                 return
+
+    def _has_complementary_name(
+        self,
+        opchain: _UnaryOperatorsChain,
+        seen_chains: set[_UnaryOperatorsChain],
+    ) -> bool:
+        """Check whether a name and its negation are both present."""
+        if not opchain:
+            return (ast.Not,) in seen_chains
+        if opchain == (ast.Not,):
+            return () in seen_chains
+        return False
 
     def _check_useless_math_operator(
         self,

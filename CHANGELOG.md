@@ -18,6 +18,14 @@ Semantic versioning in our case means:
 
 ## WIP
 
+### Features
+
+- Extends `WPS366` to forbid boolean operations combining
+  a name with its negation, such as `value or not value`
+  (always truthy) or `value and not value` (always falsy), #1056.
+  Boolean constants such as `True and False` were already
+  covered by `WPS366`
+
 ### Bugfixes
 
 - Fixes `WPS484` false positive on docstrings

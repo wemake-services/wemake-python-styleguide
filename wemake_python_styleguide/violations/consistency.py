@@ -2515,6 +2515,9 @@ class MeaninglessBooleanOperationViolation(ASTViolation):
             an implicit conditional assignment, which is better done explicitly
         - everything after the first constant in ``or`` operator can be removed
         - comparison of duplicated variables can be reduced
+        - a variable combined with its own negation always evaluates
+            to the same boolean value: ``value or not value`` is always
+            truthy, while ``value and not value`` is always falsy
 
     Solution:
         Remove useless operations.
@@ -2529,12 +2532,18 @@ class MeaninglessBooleanOperationViolation(ASTViolation):
 
         # Wrong:
         cond = 10 and 'value'
+        cond = True and False
         cond = condition and 10
         cond = condition or True or 2
         cond = condition or 'value' or 0
         cond = condition and condition
+        cond = condition or not condition
+        cond = condition and not condition
 
     .. versionadded:: 1.6.0
+    .. versionchanged:: 1.10.0
+        Forbids boolean operations combining a name with its negation,
+        such as ``condition or not condition``.
 
     """
 
