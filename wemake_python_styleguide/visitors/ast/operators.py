@@ -162,12 +162,11 @@ class UselessOperatorsVisitor(base.BaseNodeVisitor):  # noqa: WPS214
             has_useless_name = False
             if isinstance(unwrapped, ast.Name):
                 opchain = tuple(get_reduced_unary_operators(unwrapped))
-                has_useless_name = (
-                    opchain in unary_chains[unwrapped.id]
-                    or self._has_complementary_name(
-                        opchain,
-                        unary_chains[unwrapped.id],
-                    )
+                has_useless_name = opchain in unary_chains[
+                    unwrapped.id
+                ] or self._has_complementary_name(
+                    opchain,
+                    unary_chains[unwrapped.id],
                 )
                 unary_chains[unwrapped.id].add(opchain)
 
