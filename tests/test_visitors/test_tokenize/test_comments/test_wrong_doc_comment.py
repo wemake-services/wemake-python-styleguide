@@ -84,3 +84,28 @@ def test_incorrect_empty_doc(
         visitor,
         [WrongDocCommentViolation, WrongAttributeDocstringViolation],
     )
+
+
+@pytest.mark.parametrize(
+    'comment',
+    [
+        '# :rfc:`9110#section-15.5.2` wants every `401` to say',
+        '# ::rfc:`9110#section-15.5.2` wants every `401` to say',
+    ],
+)
+def test_correct_doc_comment(
+    parse_tokens,
+    assert_errors,
+    default_options,
+    comment,
+):
+    """Ensures that regular comments not raise a warning."""
+    file_tokens = parse_tokens(comment)
+
+    visitor = WrongCommentVisitor(default_options, file_tokens=file_tokens)
+    visitor.run()
+
+    assert_errors(
+        visitor,
+        [],
+    )

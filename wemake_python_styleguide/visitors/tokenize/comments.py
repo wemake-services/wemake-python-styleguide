@@ -116,8 +116,7 @@ class WrongCommentVisitor(BaseTokenVisitor):
         self,
         token: tokenize.TokenInfo,
     ) -> None:
-        comment_text = get_comment_text(token)
-        if comment_text.startswith(':'):
+        if token.string[1:].startswith(':'):
             self.add_violation(WrongAttributeDocstringViolation(token))
 
 

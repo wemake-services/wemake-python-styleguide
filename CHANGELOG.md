@@ -22,6 +22,8 @@ Semantic versioning in our case means:
 
 - Fixes `WPS484` false positive on docstrings
   for type aliases defined in `if` / `else`, #3895
+- Fixes `WPS367` false positive
+  for a comment starting with a space, #3911
 
 ## 1.9.0
 
