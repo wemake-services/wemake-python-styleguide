@@ -15,6 +15,19 @@ from wemake_python_styleguide.visitors.ast.operators import (
         '2 and -2',
         'True and 0 and "py"',
         'False or 2 or "py"',
+        # boolean constants only: these always evaluate
+        # to a single constant and are covered by this rule
+        'True and False',
+        'False and True',
+        'True and True',
+        'True or False',
+        'False or True',
+        'False or False',
+        'True or True',
+        'True and False and True',
+        'False and True and False',
+        'True or False or True',
+        'False or True or False',
         # `and` containing at least one constant
         'value and True',
         'value1 and 4 and value2 and "py" and True',
@@ -31,6 +44,15 @@ from wemake_python_styleguide.visitors.ast.operators import (
         'value2 or value1 or value1',
         'value or --value',
         '~value or value or ~value',
+        # `and`/`or` operators containing a name and its negation:
+        # these always evaluate to the same boolean value
+        'value or not value',
+        'not value or value',
+        'value and not value',
+        'not value and value',
+        'not value and not not value',
+        'value1 or value2 or not value1',
+        'value1 and not value1 and value2',
         # complex expression containing one of the cases listed above
         '(value1 and value2) or (1 and 2)',
     ],
@@ -57,6 +79,9 @@ def test_useless_bool(
         'value or False',
         'value or 0',
         'value or -value or ~value',
+        'value or not other_value',
+        'value and not other_value',
+        'not value or not other_value',
         'value1 or value2 or value3',
         'value1 or value2 or 4',
         'value1 and value2 and value3',

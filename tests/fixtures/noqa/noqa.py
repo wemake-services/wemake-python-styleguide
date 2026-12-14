@@ -794,3 +794,5 @@ if not user in users:  # noqa: WPS364
 
 some_sequence.first = 1
 'Documents nothing.'  # noqa: WPS484
+some_bool = True and False  # noqa: WPS366
+some_other_bool = user or not user  # noqa: WPS408, WPS366
