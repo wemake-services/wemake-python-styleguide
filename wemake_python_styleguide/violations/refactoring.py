@@ -1396,7 +1396,7 @@ class UnnecessaryDocstringViolation(ASTViolation):
         #: Special attribute that is sometimes set by `uwsgi` / `gunicorn`.
         _INCLUDED_FILE: Final = '__included_file__'
 
-    .. versionadded:: 2.0.0
+    .. versionadded:: 1.10.0
 
     """
 
