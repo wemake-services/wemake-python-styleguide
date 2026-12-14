@@ -16,7 +16,8 @@ Semantic versioning in our case means:
   But, in the future we might change the configuration names/logic,
   change the client facing API, change code conventions significantly, etc.
 
-## WIP
+
+## 1.9.1
 
 ### Bugfixes
 
@@ -24,6 +25,7 @@ Semantic versioning in our case means:
   for type aliases defined in `if` / `else`, #3895
 - Fixes `WPS367` false positive
   for a comment starting with a space, #3911
+
 
 ## 1.9.0
 
