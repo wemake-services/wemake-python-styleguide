@@ -60,14 +60,15 @@ def traverse_exception(
         builtin_exceptions[cls.__name__] = ()
 
     for exc in cls.__subclasses__():
-        builtin_exceptions[exc.__name__] = tuple(
-            base.__name__
-            for base in getmro(exc)
-            if (
-                issubclass(base, BaseException)
-                and base.__name__ != exc.__name__
+        if exc.__module__ == 'builtins':
+            builtin_exceptions[exc.__name__] = tuple(
+                base.__name__
+                for base in getmro(exc)
+                if (
+                    issubclass(base, BaseException)
+                    and base.__name__ != exc.__name__
+                )
             )
-        )
-        traverse_exception(exc, builtin_exceptions)
+            traverse_exception(exc, builtin_exceptions)
 
     return builtin_exceptions
