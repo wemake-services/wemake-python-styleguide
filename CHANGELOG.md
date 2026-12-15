@@ -20,7 +20,7 @@ Semantic versioning in our case means:
 
 ### Bugfixes
 
-- Fixes `WPS448`: false positive on builtin exceptions, #3902 
+- Fixes `WPS448`: false positive on builtin exceptions, #3902
 
 
 ## 1.9.1
