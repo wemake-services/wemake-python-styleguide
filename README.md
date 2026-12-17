@@ -112,6 +112,7 @@ to make all people write **exactly** the same `Python` code.
 | Finds complex code?        |   ❌   |   🤔   |   ❌  |  ❌  |  ❌  |            ✅            |
 | Has a lot of strict rules? |   ❌   |   🤔   |   ❌  |  ❌  |  ✅  |            ✅            |
 | Has a lot of plugins?      |   ✅   |   ❌   |   ❌  |  🤔  |  ❌  |            ✅            |
+| Has AI features?           |   ❌   |   ❌   |   ❌  |  ❌  |  🤔  |            ✅            |
 
 We have several primary objectives:
 
