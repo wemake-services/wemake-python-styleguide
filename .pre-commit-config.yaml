@@ -20,16 +20,16 @@ repos:
           - "--no-progress"
           - "--fix"
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: a6564f5d57444e123433a5c9af733e3975c77229  # frozen: v0.11.0.1-1
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda  # frozen: v0.12.0.1
     hooks:
       - id: shellcheck
         args: ["--severity=style"]
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: "6047d757bd7d8cf96bb6abdad75b15edd93f489b"  # frozen: v2.31.4
+    rev: "33b740b07329c1bfffaa2831e225b894eb61dccd"  # frozen: v2.31.6
     hooks:
       - id: pyproject-fmt
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 38633d9dcfcefeec97cfd6ca7d3466f08dd696d4  # frozen: v0.17.7
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339  # frozen: v0.17.8
     hooks:
       - id: ruff-check
         args: ["--exit-non-zero-on-fix"]
