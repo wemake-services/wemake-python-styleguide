@@ -1385,17 +1385,17 @@ class UnnecessaryDocstringViolation(ASTViolation):
     Example::
 
         # Correct:
-        
+
         # Special attribute that is sometimes set by `uwsgi` / `gunicorn`.
         _INCLUDED_FILE: Final = '__included_file__'
 
         # Wrong:
-        
+
         _INCLUDED_FILE: Final = '__included_file__'
         '''Special attribute that is sometimes set by `uwsgi` / `gunicorn`.'''
 
         # Wrong:
-        
+
         #: Special attribute that is sometimes set by `uwsgi` / `gunicorn`.
         _INCLUDED_FILE: Final = '__included_file__'
 
