@@ -4,8 +4,13 @@ from typing import ClassVar, cast, final
 
 from wemake_python_styleguide import constants
 from wemake_python_styleguide.logic.filenames import get_stem
+from wemake_python_styleguide.logic.naming import name_nodes
 from wemake_python_styleguide.logic.naming.constants import is_constant
-from wemake_python_styleguide.logic.nodes import get_context
+from wemake_python_styleguide.logic.nodes import (
+    get_context,
+    get_next_statement,
+    get_parent,
+)
 from wemake_python_styleguide.logic.tree.docs import is_doc_string
 from wemake_python_styleguide.types import AnyAssign, AnyNodes
 from wemake_python_styleguide.violations.best_practices import (
@@ -13,6 +18,9 @@ from wemake_python_styleguide.violations.best_practices import (
     EmptyModuleViolation,
     InitModuleHasLogicViolation,
     MutableModuleConstantViolation,
+)
+from wemake_python_styleguide.violations.refactoring import (
+    UnnecessaryDocstringViolation,
 )
 from wemake_python_styleguide.visitors.base import BaseNodeVisitor
 from wemake_python_styleguide.visitors.decorators import alias
@@ -111,6 +119,7 @@ class ModuleConstantsVisitor(BaseNodeVisitor):
     def visit_any_assign(self, node: AnyAssign) -> None:
         """Checks that module's cannot have incorrect constants."""
         self._check_mutable_constant(node)
+        self._check_correct_docstring(node)
         self.generic_visit(node)
 
     def _check_mutable_constant(self, node: AnyAssign) -> None:
@@ -128,3 +137,13 @@ class ModuleConstantsVisitor(BaseNodeVisitor):
 
             if isinstance(node.value, self._mutable_nodes):
                 self.add_violation(MutableModuleConstantViolation(target))
+
+    def _check_correct_docstring(self, node: AnyAssign) -> None:
+        parent = get_parent(node)
+        next_stmt = get_next_statement(parent, node)
+        if next_stmt is None or not is_doc_string(next_stmt):
+            return
+
+        names = name_nodes.flat_variable_names([node])
+        if any(str(name).startswith('_') for name in names):
+            self.add_violation(UnnecessaryDocstringViolation(node))

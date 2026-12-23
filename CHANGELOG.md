@@ -25,6 +25,11 @@ Semantic versioning in our case means:
 
 ## 1.9.1
 
+### Features
+
+- Adds `WPS537`: Forbid using docstrings or Sphinx-style comments (#:) 
+  for private constants and allow regular comments (#) instead, #3897
+
 ### Bugfixes
 
 - Fixes `WPS484` false positive on docstrings
