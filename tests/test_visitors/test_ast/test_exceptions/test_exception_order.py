@@ -138,7 +138,7 @@ def test_no_false_positive_on_custom_exception(
 
     class ValidationError(ValueError):
         pass
-    
+
     try:
         ...
     except ValueError:
