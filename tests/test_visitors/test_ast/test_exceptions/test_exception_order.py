@@ -128,15 +128,6 @@ def test_wrong_order_exception(
     assert_errors(visitor, [IncorrectExceptOrderViolation])
 
 
-class ValidationError(ValueError):
-    """
-    Mimics ``docutils.nodes.ValidationError`` from ``flake8-rst-docstrings``.
-
-    It subclasses ``ValueError`` and shares its name with a user-defined
-    exception, which used to trigger a false positive, see #3902.
-    """
-
-
 def test_no_false_positive_on_custom_exception(
     assert_errors,
     parse_ast_tree,
@@ -144,6 +135,10 @@ def test_no_false_positive_on_custom_exception(
 ):
     """WPS448 is not raised for a non-builtin exception, see #3902."""
     code = """
+
+    class ValidationError(ValueError):
+        pass
+    
     try:
         ...
     except ValueError:
