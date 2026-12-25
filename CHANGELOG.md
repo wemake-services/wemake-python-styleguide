@@ -19,6 +19,14 @@ Semantic versioning in our case means:
 
 ## 1.9.1
 
+### Features
+
+- Extends `WPS366` to forbid boolean operations combining
+  a name with its negation, such as `value or not value`
+  (always truthy) or `value and not value` (always falsy), #1056.
+  Boolean constants such as `True and False` were already
+  covered by `WPS366`
+
 ### Bugfixes
 
 - Fixes `WPS484` false positive on docstrings
@@ -39,7 +47,7 @@ Semantic versioning in our case means:
   via tuple unpacking, #3863
 - `WPS237` now forbids nested replacement fields
   in format specifiers, like `{value:{spec}}`, #3888
-- Disallows `__lazy_modules__` as module metadata, # 3891
+- Disallows `__lazy_modules__` as module metadata, #3639
 
 ### Bugfixes
 
