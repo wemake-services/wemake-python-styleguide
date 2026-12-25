@@ -126,3 +126,29 @@ def test_wrong_order_exception(
     visitor.run()
 
     assert_errors(visitor, [IncorrectExceptOrderViolation])
+
+
+def test_no_false_positive_on_custom_exception(
+    assert_errors,
+    parse_ast_tree,
+    default_options,
+):
+    """WPS448 is not raised for a non-builtin exception, see #3902."""
+    code = """
+
+    class ValidationError(ValueError):
+        pass
+
+    try:
+        ...
+    except ValueError:
+        ...
+    except ValidationError:
+        ...
+    """
+    tree = parse_ast_tree(code)
+
+    visitor = WrongTryExceptVisitor(default_options, tree=tree)
+    visitor.run()
+
+    assert_errors(visitor, [])
