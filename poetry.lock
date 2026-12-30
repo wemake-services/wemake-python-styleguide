@@ -4655,14 +4655,14 @@ shellingham = ">=1.3.0"
 
 [[package]]
 name = "types-flake8"
-version = "7.5.0.20261122"
+version = "7.5.0.20261222"
 description = "Typing stubs for flake8"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "types_flake8-7.5.0.20261122-py3-none-any.whl", hash = "sha256:a2984de886290b575123a6046f87f9316989f37867c134c177b12bd554fb4329"},
-    {file = "types_flake8-7.5.0.20261122.tar.gz", hash = "sha256:7a8257f8a4a441e7d58cbb3c5de16daba86583141b8fbddef71fd48ed47c6f01"},
+    {file = "types_flake8-7.5.0.20261222-py3-none-any.whl", hash = "sha256:11b756f35c9561fc7bc279461559f586eba10122bb06f329baafb5443015f93b"},
+    {file = "types_flake8-7.5.0.20261222.tar.gz", hash = "sha256:10c3c498e55f2f91639f52a9200f20223d3629ebee5dc42ce3566d87c9c6c18d"},
 ]
 
 [package.dependencies]
