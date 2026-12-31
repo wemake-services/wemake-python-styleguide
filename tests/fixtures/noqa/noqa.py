@@ -98,6 +98,10 @@ except AnyError:
     my_print('nope')
 
 
+_INCLUDED_FILE = '__included_file__' # noqa: WPS537
+'''Special attribute that is sometimes set by `uwsgi` / `gunicorn`.'''
+
+
 class TooManyPublicAtts:  # noqa: WPS230
     def __init__(self):
         self.first = 1

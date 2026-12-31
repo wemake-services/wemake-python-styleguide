@@ -296,6 +296,7 @@ SHOULD_BE_RAISED = make_immutable(
         'WPS534': 1,
         'WPS535': 1,
         'WPS536': 1,
+        'WPS537': 1,
         'WPS600': 1,
         'WPS601': 1,
         'WPS602': 2,
