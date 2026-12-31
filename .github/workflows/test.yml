@@ -43,7 +43,7 @@ jobs:
       - name: Run tests
         run: make test
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v7.1.1
+        uses: codecov/codecov-action@v7.2.0
         with:
           files: ./coverage.xml
           token: ${{ secrets.CODECOV_TOKEN }}
